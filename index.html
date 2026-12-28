@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The dodgy teleporter</title>
+<meta name="claude:search" content="A joke teleportation machine for two friends far apart. Type anything, such as jollof or a boyfriend, and the machine makes a link that delivers it with a funny catch the other person discovers when they open the pod. Bright yellow page with a red cartoon machine and two glass pods. Also: prank gift sender, teleport game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffc632;--ray:#ffd45f;--red:#df3b1f;--deep:#a92411;--ink:#2b120c;--cream:#fff4d9;--teal:#0f6f6c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--sun);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:repeating-conic-gradient(from 0deg at 50% 300px,var(--ray) 0 9deg,transparent 9deg 18deg)}
+main{max-width:860px;margin:auto;padding:24px 16px 32px}
+h1,h2,.go{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px);text-align:center}
+.sub{text-align:center;margin:6px auto 4px;max-width:48ch}
+svg{display:block;width:100%;height:auto}
+.panel{background:var(--red);border:5px solid var(--ink);border-radius:26px;padding:clamp(16px,3vw,28px);box-shadow:inset 0 7px 0 #f2674c,inset 0 -9px 0 var(--deep);margin-top:-6px;color:#fff}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:800}
+input[type=text]{width:100%;height:50px;margin-top:4px;padding:0 14px;font:600 17px Nunito,sans-serif;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:12px}
+#item{height:60px;font-size:21px}
+.big{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button,.btn{min-height:44px;padding:8px 16px;font:800 16px Nunito,sans-serif;color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:#fff}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.go{width:100%;min-height:64px;font-size:27px;background:var(--sun);margin-top:16px;box-shadow:0 6px 0 var(--ink)}
+.go:hover{background:var(--ray)}.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}.go:disabled{opacity:.75;cursor:wait}
+details{margin-top:14px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;text-decoration:underline}
+.ticket{background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:22px 18px;text-align:center}
+.ticket h2{font-size:clamp(28px,6vw,44px);overflow-wrap:anywhere}
+.catch{font:400 clamp(23px,4.6vw,34px)/1.15 "Lilita One",Impact,sans-serif;color:#b92a12;margin:12px 0 0;overflow-wrap:anywhere}
+.ticket p{margin:8px 0 0}.ticket .row{justify-content:center;margin-top:16px}
+.link{background:#fff!important;font-size:16px!important}
+footer{text-align:center;font-size:15px;margin-top:22px}
+#a,#b{transform-box:fill-box;transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .7s cubic-bezier(.3,1.7,.5,1)}.shake{animation:sh .12s infinite}}
+@keyframes pop{0%{transform:scale(.1) rotate(-25deg)}100%{transform:none}}
+@keyframes sh{0%,100%{transform:translate(2px,0)}50%{transform:translate(-2px,2px)}}
+</style></head><body><main>
+<h1>The dodgy teleporter</h1>
+<p class="sub" id="sub">Send anything to anyone, anywhere. It will arrive. There will be a catch.</p>
+<svg id="scene" viewBox="0 -8 720 358" role="img" aria-label="Two glass teleport pods joined by a tube">
+<defs><linearGradient id="gl" x2="1"><stop stop-color="#c9f0e8"/><stop offset="1" stop-color="#79c9c2"/></linearGradient>
+<g id="pod"><path d="M-98 250V110a98 82 0 0 1 196 0V250Z" fill="url(#gl)" stroke="#2b120c" stroke-width="6"/>
+<path d="M52 250V112Q50 70 26 40Q95 56 95 112V250Z" fill="#4fa9a4" opacity=".45"/></g>
+<g id="rim"><path d="M-74 222V112Q-72 74 -46 58" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+<rect x="-34" y="10" width="68" height="28" rx="8" fill="#df3b1f" stroke="#2b120c" stroke-width="6"/>
+<rect x="-118" y="246" width="236" height="60" rx="14" fill="#df3b1f" stroke="#2b120c" stroke-width="6"/><path d="M-106 254H106" stroke="#f2674c" stroke-width="7" stroke-linecap="round"/></g></defs>
+<path id="tube" d="M150 40C150 4 200 8 260 34S460 60 480 30S570 4 570 40" fill="none" stroke="#2b120c" stroke-width="30"/>
+<path d="M150 40C150 4 200 8 260 34S460 60 480 30S570 4 570 40" fill="none" stroke="#8fd8d0" stroke-width="18"/>
+<g id="dots"></g>
+<rect x="258" y="190" width="204" height="150" rx="16" fill="#0f6f6c" stroke="#2b120c" stroke-width="6"/>
+<circle cx="360" cy="246" r="42" fill="#fff4d9" stroke="#2b120c" stroke-width="6"/>
+<path d="M334 262A30 30 0 0 1 345 222" fill="none" stroke="#0f6f6c" stroke-width="8"/><path d="M375 222A30 30 0 0 1 386 262" fill="none" stroke="#df3b1f" stroke-width="8"/>
+<path id="needle" d="M360 250V218" stroke="#2b120c" stroke-width="7" stroke-linecap="round"/><circle cx="360" cy="250" r="7" fill="#2b120c"/>
+<g stroke="#2b120c" stroke-width="5"><circle cx="294" cy="314" r="11" fill="#df3b1f"/><circle cx="327" cy="314" r="11" fill="#ffc632"/><circle cx="360" cy="314" r="11" fill="#fff4d9"/></g>
+<path d="M388 306h50M388 320h50" stroke="#2b120c" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(150 30)"><use href="#pod"/></g><g transform="translate(570 30)"><use href="#pod"/></g>
+<g transform="translate(150 274)"><g id="a"></g></g><g transform="translate(570 274)"><g id="b"></g></g>
+<g transform="translate(150 30)"><use href="#rim"/></g><g transform="translate(570 30)"><use href="#rim"/></g>
+<g font-family="Lilita One,Impact,sans-serif" font-size="30" fill="#fff" text-anchor="middle"><text id="na" x="150" y="321">Here</text><text id="nb" x="570" y="321">There</text></g>
+</svg>
+<div class="panel">
+<form id="form">
+<div class="names"><label>Your name<input type="text" id="from" maxlength="20" autocomplete="off"></label><label>Their name<input type="text" id="to" maxlength="20" autocomplete="off" placeholder="Optional"></label></div>
+<label class="big">What are you teleporting?<input type="text" id="item" maxlength="40" autocomplete="off" placeholder="Jollof, your boyfriend, a hug"></label>
+<div class="row" id="kinds" role="group" aria-label="What kind of thing it is"></div>
+<details id="mine"><summary>Write my own catch</summary><label>It arrives, but<input type="text" id="own" maxlength="90" autocomplete="off" placeholder="somebody already took a bite"></label></details>
+<button class="go" id="go">Teleport it</button>
+</form>
+<div class="ticket" id="out" tabindex="-1" hidden>
+<h2 id="head"></h2><p class="catch" id="catch"></p><p id="note"></p>
+<div id="share" hidden><input type="text" class="link" id="url" readonly aria-label="Delivery link">
+<div class="row"><button id="copy">Copy link</button><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button id="peek">Peek at the catch</button><button id="again">New catch</button></div></div>
+<div class="row"><button id="open" hidden>Open the pod</button><button id="next" hidden>Send something else</button></div>
+</div></div>
+<footer>No refunds. The machine is doing its best.</footer>
+</main><script>{
+// Address used in links when the page runs inside a claude.ai artifact; anywhere else it uses its own address.
+const ARTIFACT='https://claude.ai/artifact/QxRLbm6E9pdtpHQWX3XCUd';
+const $=i=>document.getElementById(i),K='stroke="#2b120c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const eyes=(y,mad)=>`<circle cx="-13" cy="${y}" r="4" fill="#2b120c" stroke="none"/><circle cx="13" cy="${y}" r="4" fill="#2b120c" stroke="none"/>`+(mad?`<path d="M-22 ${y-15}L-7 ${y-8}M22 ${y-15}L7 ${y-8}" fill="none"/>`:'');
+// Links store a catch by position: only ever add to the END of a list, or old links change.
+const T={
+f:{n:'Food',re:/jollof|rice|bread|food|waakye|banku|fufu|kenkey|kelewele|plantain|egusi|soup|stew|suya|chicken|fish|meat|beef|goat|egg|pizza|burger|fries|chips|pasta|noodle|indomie|spaghetti|cake|cookie|biscuit|chocolate|ice ?cream|sandwich|toast|croissant|pancake|waffle|salad|beans|yam|fruit|mango|apple|banana|shawarma|taco|sushi|doughnut|donut|pie|cheese|snack|breakfast|lunch|dinner|sausage|kebab|curry/i,
+art:`<g ${K}><path d="M-52-46Q-40-92-8-84Q22-104 38-74Q54-68 52-46Z" fill="#f0702a"/><path d="M-26-64l8-5M6-78l9 4M24-60l8-6M-6-58l8 3" stroke="#ffd45f"/><path d="M-64-48H64Q58-4 26 0H-26Q-58-4-64-48Z" fill="#fff4d9"/>${eyes(-29)}<path d="M-7-19Q0-12 7-19" fill="none"/></g>`,
+c:['it has too much salt.','it will take 64 hours to get there.','somebody already took a bite.','it is still frozen in the middle.','the machine kept the meat.','it now tastes like toothpaste.','it only came with one spoon, and the spoon has a hole.','it is from last Tuesday.','the pepper level is set to hospital.','it is made entirely of cardboard.','you have to share it with everybody on your street.','it is the photo from the menu.','it arrived upside down, without the plate.','it screams a little when you chew.','it has raisins in it. So many raisins.','you can only eat it standing up in the rain.','only the smell came through.','it is the burnt part from the bottom of the pot.']},
+d:{n:'Drink',re:/\b(tea|coffee|water|juice|wine|beer|soda|coke|fanta|sprite|malt|sobolo|zobo|milk|smoothie|milkshake|cocktail|drink|latte|matcha|boba|cocoa|milo)\b/i,
+art:`<g ${K}><path d="M12-96L26-136H44" fill="none"/><path d="M-42-96H42L30 0H-30Z" fill="#fff4d9"/><path d="M-38-68H38L31-8H-31Z" fill="#b3452a" stroke="none"/><path d="M-42-96H42L30 0H-30Z" fill="none"/><g stroke="#fff4d9"><path d="M-8-26Q0-18 8-26" fill="none"/></g>${eyes(-42)}</g>`,
+c:['the glass did not make it.','it is lukewarm. Forever.','someone left a teabag in it since 2019.','it is mostly foam.','the straw is solid.','it makes you hiccup in a British accent.','it is 90 percent ice.','it spilled over Greenland.','it turns into soup at midnight.','it needs a password to open.','it was already sipped, with lipstick on the rim.','it arrives one drop at a time.']},
+p:{n:'Person',re:/boyfriend|girlfriend|husband|wife|\bbf\b|\bgf\b|\bman\b|\bwoman\b|\bmum\b|\bmom\b|\bdad\b|mother|father|sister|brother|friend|cousin|\baunt|uncle|grandm|grandp|baby|crush|\bboss\b|teacher|doctor|chef|\bex\b|\bme\b|myself|\bguy\b|\bgirl\b|\bboy\b|person|driver|celebrity|singer/i,
+art:`<g ${K}><path d="M-46 0Q-48-52-16-56H16Q48-52 46 0Z" fill="#df3b1f"/><path d="M-34-92Q-34-132 0-132T34-92Q34-52 0-52T-34-92Z" fill="#a8683f"/><path d="M-36-96Q-46-142 0-142T36-96Q22-118-4-116T-36-96Z" fill="#2b120c"/>${eyes(-88,1)}<path d="M-9-65Q0-74 9-65" fill="none"/></g>`,
+c:['they now have anger issues.','they only speak in movie trailers.','they brought their mother.','they forgot who you are, but are very polite about it.','they are 30 centimetres tall.','they reply to everything with "per my last email".','they are allergic to you.','they arrived without a phone charger and will not stop talking about it.','they now support the wrong football team.','they walk backwards.','they snore, even when awake.','they clap when the plane lands. Every plane.','they are only available on Wednesdays.','they arrived hungry and have finished your fridge.','their left and right shoes went to different countries.','they think you owe them money.']},
+l:{n:'Animal',re:/\b(cat|dog|puppy|kitten|goat|cow|horse|bird|parrot|rabbit|hamster|lion|tiger|monkey|snake|duck|pig|sheep|turtle|panda|penguin|elephant|pet)s?\b/i,
+art:`<g ${K}><path d="M36-12Q76-14 62-52" fill="none" stroke-width="14"/><path d="M-40 0Q-44-54 0-58T40 0Z" fill="#8a4a2a"/><path d="M-42-116L-34-66Q-28-44 0-44T34-66L42-116L18-100H-18Z" fill="#b8663a"/>${eyes(-76)}<path d="M-6-63H6L0-57ZM-28-60h-22M28-60h22" fill="#2b120c"/></g>`,
+c:['it judges you in complete silence.','it has already claimed your bed.','it is actually two smaller ones in a coat.','it barks. It should not bark.','it only answers to "Your Excellency".','it wakes you up at 4:12 every morning.','it eats only expensive things.','it is wanted in three countries.','it has your ex\'s eyes.','it learned to open doors on the way.']},
+m:{n:'Money',re:/money|cash|cedi|naira|dollar|euro|pound|salary|rent\b|gold|bitcoin|rich|million|billion|lottery/i,
+art:`<g ${K}><path d="M-16-92Q-72-54-52-10Q-44 0 0 0T52-10Q72-54 16-92Z" fill="#c79a3b"/><path d="M-22-116Q0-104 22-116L14-92H-14Z" fill="#c79a3b"/><path d="M-22-92H22" stroke="#df3b1f" stroke-width="9"/>${eyes(-52)}<path d="M-11-34Q0-22 11-34" fill="none"/></g>`,
+c:['it is all in one-cent coins.','the machine charged a 99 percent fee.','it is Monopoly money.','it can only be spent on Mondays before 6 am.','your whole family already heard about it.','it is technically a loan.','it is only valid in 1974.','it has the sender\'s face on every note.','it belongs to a very angry man named Gerald.','half of it was spent on the way.']},
+t:{n:'Something else',re:/$^/,
+art:`<g ${K}><path d="M-54-84L-36-104H54V-20L36 0H-54Z" fill="#a8683f"/><path d="M-54-84H36V0H-54Z" fill="#d39352"/><path d="M36-84L54-104M-18-84V-60H0V-84L18-104" fill="#fff4d9"/><g transform="translate(-9 6)">${eyes(-44)}<path d="M-8-26H8" fill="none"/></g></g>`,
+c:['it will take 64 hours to get there.','it arrived in the wrong size.','it only works when nobody is looking.','it is slightly haunted.','the batteries are not included, and do not exist.','it plays one song, loudly, forever.','it is sticky and nobody will say why.','it came with 412 pages of instructions in Latin.','it went to your neighbour first, and they liked it.','it is a very good drawing of one.','it expires in nine seconds.','it must be returned by Thursday.','it is inside out.','it smells strongly of onions.','it follows you now.']}};
+let kind='t',picked=false,last='',cur=null,busy=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const guess=s=>Object.keys(T).sort((x,y)=>'lpdfmt'.indexOf(x)-'lpdfmt'.indexOf(y)).find(k=>T[k].re.test(s))||'t';
+const short=s=>[...s].length>11?[...s].slice(0,10).join('')+'…':s;
+// Delivery packed as letters and digits, so the link gives nothing away.
+const pack=d=>{let n=1n;for(const b of new TextEncoder().encode([d.k,d.i,d.from,d.to,d.item,d.own].join('\n')))n=n*256n+BigInt(b);return't'+n.toString(36)};
+const unpack=s=>{try{if(!/^t[0-9a-z]{8,900}$/.test(s))return null;let n=0n;for(const c of s.slice(1))n=n*36n+BigInt(parseInt(c,36));const b=[];while(n>1n){b.unshift(Number(n&255n));n>>=8n}
+const[k,i,from,to,item,own]=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(b)).split('\n');return Object.hasOwn(T,k)&&item&&(own||T[k].c[+i])?{k,i,from,to,item,own}:null}catch{return null}};
+const twist=d=>'but '+(d.own?d.own.replace(/^but\s+/i,''):T[d.k].c[+d.i]);
+const roll=k=>{let i;do i=Math.floor(Math.random()*T[k].c.length);while(k+i===last);last=k+i;return i};
+const put=(id,k)=>{$(id).innerHTML=k?T[k].art:'';$(id).classList.remove('pop')};
+const names=(x,y)=>{$('na').textContent=short(x||'Here');$('nb').textContent=short(y||'There')};
+const sealed='<text y="-32" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="130" fill="#df3b1f" stroke="#2b120c" stroke-width="5">?</text>';
+function draw(){
+ $('kinds').innerHTML=Object.keys(T).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${T[k].n}</button>`).join('');
+ put('a',kind);
+}
+function live(){if(!picked){const k=guess($('item').value);if(k!==kind){kind=k;draw()}}names($('from').value.trim(),$('to').value.trim())}
+function fly(k){return new Promise(done=>{
+ if(calm){put('a');return done()}
+ const tube=$('tube'),len=tube.getTotalLength(),dots=$('dots'),N=14,t0=performance.now(),D=2300;
+ dots.innerHTML=Array.from({length:N},(_,i)=>`<circle r="${5+i%3*2}" fill="${['#df3b1f','#ffc632','#fff4d9'][i%3]}" stroke="#2b120c" stroke-width="2" visibility="hidden"/>`).join('');
+ $('scene').classList.add('shake');
+ const f=t=>{const p=Math.min(1,(t-t0)/D),s=Math.max(0,1-p*2.6);
+  if(k){$('a').style.transform=`scale(${s},${s?1+p*1.4:0})`}
+  $('needle').setAttribute('transform',`rotate(${Math.sin(t/60)*55} 360 250)`);
+  [...dots.children].forEach((c,i)=>{const q=(p-.15-i*.025)/.5;if(q>0&&q<1){const o=tube.getPointAtLength(q*len);c.setAttribute('cx',o.x);c.setAttribute('cy',o.y);c.setAttribute('visibility','visible')}else c.setAttribute('visibility','hidden')});
+  if(p<1)requestAnimationFrame(f);else{dots.innerHTML='';$('scene').classList.remove('shake');$('needle').removeAttribute('transform');$('a').style.transform='';put('a');done()}};
+ requestAnimationFrame(f)})}
+const vis=o=>{for(const i of['form','out','share','open','next'])$(i).hidden=!o.includes(i)};
+function link(){
+ const base=window.claude||window.top!==window?ARTIFACT:location.href.split('#')[0],u=base+'#'+pack(cur);
+ $('url').value=u;$('copy').textContent='Copy link';
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(`${cur.from} is teleporting something to you. Open the pod: ${u}`);
+ $('catch').textContent='';$('peek').hidden=false;$('again').hidden=!!cur.own;
+}
+function compose(){vis(['form']);cur=null;picked=false;kind=guess($('item').value);$('sub').hidden=false;$('b').innerHTML='';draw();live()}
+function receive(d){
+ cur=d;vis(['out','open']);$('sub').hidden=true;names(d.from,d.to||'You');put('a');$('b').innerHTML='';
+ $('head').textContent=(d.to?d.to+', s':'S')+'omething is arriving from '+(d.from||'a mystery person');
+ $('catch').textContent='';$('note').textContent='Stand back from the glass.';
+}
+function route(){
+ const h=location.hash.slice(1),d=unpack(h);
+ if(d)return receive(d);
+ compose();
+ if(/^t[0-9a-z]{8,}$/.test(h))$('sub').textContent='That delivery got scrambled in the tube. Ask for the link again.';
+}
+$('from').value=store.get('tp-from');$('to').value=store.get('tp-to');
+$('kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;picked=true;draw();$('kinds').querySelector(`[data-k=${k}]`).focus()}};
+for(const i of['from','to','item'])$(i).oninput=()=>{if(i==='item'&&!$('item').value)picked=false;live()};
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const v=i=>$(i).value.trim();
+ for(const i of['from','item'])if(!v(i)){$(i).focus();$(i).placeholder=i==='from'?'Who is sending?':'The pod is empty';return}
+ busy=true;$('go').disabled=true;$('go').textContent='Teleporting';
+ const d={k:kind,i:roll(kind),from:v('from'),to:v('to'),item:v('item'),own:$('mine').open?v('own'):''};
+ store.set('tp-from',d.from);store.set('tp-to',d.to);
+ await fly(kind);
+ cur=d;$('b').innerHTML=sealed;$('b').classList.add('pop');
+ vis(['out','share','next']);$('sub').hidden=true;
+ $('head').textContent=`${d.item} is on its way`;$('note').textContent=`Send this link to ${d.to||'them'}. The catch stays secret until the pod opens.`;
+ link();$('item').value='';$('own').value='';$('mine').open=false;
+ busy=false;$('go').disabled=false;$('go').textContent='Teleport it';$('out').focus({preventScroll:true});
+};
+$('peek').onclick=()=>{$('catch').textContent=twist(cur);$('peek').hidden=true};
+$('again').onclick=()=>{const seen=$('peek').hidden;cur.i=roll(cur.k);link();if(seen)$('peek').click();$('note').textContent='New catch loaded. Use this new link.'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);$('copy').textContent='Copied'}catch{$('url').focus();$('url').select();$('copy').textContent='Press copy on your keyboard'}};
+$('open').onclick=async()=>{
+ const d=cur;$('open').hidden=true;$('note').textContent='Reassembling atoms. Most of them.';
+ await fly();if(cur!==d)return;
+ put('b',d.k);$('b').classList.add('pop');
+ $('head').textContent=`${d.from||'Somebody'} sent ${d.item}`;$('catch').textContent=twist(d);$('note').textContent='';
+ $('next').hidden=false;$('next').textContent='Teleport something back';$('out').focus({preventScroll:true});
+};
+$('next').onclick=()=>{
+ if(unpack(location.hash.slice(1))){$('from').value=cur.to||'';$('to').value=cur.from||'';location.hash='send'}
+ $('next').textContent='Send something else';compose();$('item').focus({preventScroll:true});
+};
+addEventListener('hashchange',()=>{if(unpack(location.hash.slice(1)))route()});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({item:$('item').value,own:$('own').value,mine:$('mine').open}));
+const start=s=>{if(s?.item){$('item').value=s.item;live()}if(s?.mine){$('mine').open=true;$('own').value=s.own||''}};
+route();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
